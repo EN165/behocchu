@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bé học chữ và số – Đánh quái học chữ, học toán</title>
+<meta name="description" content="App cho bé 4–7 tuổi học chữ cái, vần, số, toán và tiếng Anh qua trò chơi phiêu lưu đánh quái. Giọng đọc miền Nam, không quảng cáo, chạy không cần mạng.">
+<meta property="og:title" content="Bé học chữ và số – Đánh quái học chữ, học toán">
+<meta property="og:description" content="Bé 4–7 tuổi học chữ, vần, số và toán qua trò chơi phiêu lưu. Giọng miền Nam, không quảng cáo.">
+<meta property="og:image" content="img/feature.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face { font-family: "Quicksand"; src: url("fonts/Quicksand-VariableFont_wght.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+:root { --tim: #3a2a8c; --vang: #ffc83d; --do: #e8453c; --xanh: #2fb26b; --troi: #6ec6ff; --chu: #22223a; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Quicksand", system-ui, sans-serif; color: var(--chu); line-height: 1.6; background: #fffaf0; }
+a { color: var(--tim); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header.hero { background: linear-gradient(180deg, #4fb3f6 0%, #9fdcff 100%); padding: 48px 0 56px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.brand img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.brand b { font-size: 22px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.25); }
+h1 { font-size: 40px; line-height: 1.2; margin: 0 0 14px; color: #fff; text-shadow: 0 3px 6px rgba(0,0,0,.25); }
+.hero p { font-size: 19px; color: #10284a; margin: 0 0 22px; font-weight: 600; }
+.btn { display: inline-block; background: var(--tim); color: #fff; text-decoration: none; font-weight: 700; font-size: 19px; padding: 14px 26px; border-radius: 30px; box-shadow: 0 4px 0 #22175a; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #22175a; }
+.btn.sap { background: #6b5fb0; box-shadow: 0 4px 0 #3a3170; cursor: default; }
+.note { display: block; margin-top: 10px; font-size: 14px; color: #10284a; }
+.hero .shot img { width: 100%; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); display: block; }
+section { padding: 52px 0; }
+h2 { font-size: 30px; margin: 0 0 24px; text-align: center; color: var(--tim); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 4px 16px rgba(58,42,140,.10); }
+.card .em { font-size: 40px; line-height: 1; }
+.card h3 { margin: 10px 0 6px; font-size: 20px; }
+.card p { margin: 0; font-size: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gallery img { width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,.15); display: block; }
+.parents { background: #efeafd; }
+.checks { list-style: none; padding: 0; margin: 0 auto; max-width: 720px; font-size: 18px; }
+.checks li { padding: 10px 0 10px 40px; position: relative; border-bottom: 1px dashed #c9bff0; }
+.checks li::before { content: "✓"; position: absolute; left: 6px; top: 8px; color: var(--xanh); font-weight: 700; font-size: 22px; }
+.price { text-align: center; font-size: 18px; max-width: 720px; margin: 0 auto; }
+.faq details { background: #fff; border-radius: 14px; padding: 14px 18px; margin: 0 auto 12px; max-width: 760px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.faq summary { font-weight: 700; font-size: 17px; cursor: pointer; }
+footer { background: var(--tim); color: #e9e4ff; padding: 28px 0; font-size: 15px; text-align: center; }
+footer a { color: #fff; }
+@media (max-width: 800px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  h1 { font-size: 32px; }
+  .cards, .gallery { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="img/icon.png" alt="Biểu tượng app"><b>Bé học chữ và số</b></div>
+      <h1>Bé đánh quái vật để học chữ, học toán</h1>
+      <p>Dành cho bé 4–7 tuổi chuẩn bị vào lớp 1. Bé chọn siêu nhân, đi qua từng cửa trên bản đồ, nghe câu hỏi và chạm đúng đáp án để ra đòn.</p>
+      <!-- Khi app đã lên CH Play: đổi href thành https://play.google.com/store/apps/details?id=vn.behocchu.kids và bỏ class "sap" -->
+      <a class="btn sap" id="taiapp" href="#ba-me">📲 Sắp có trên Google Play</a>
+      <span class="note">Điện thoại và máy tính bảng Android · Miễn phí vùng đầu tiên</span>
+    </div>
+    <div class="shot"><img src="img/s3.jpg" alt="Bé chọn đáp án để siêu nhân đánh quái vật"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Bé học được gì?</h2>
+    <div class="cards">
+      <div class="card"><div class="em">🔤</div><h3>Chữ và vần</h3><p>63 bài từ chữ cái, dấu thanh đến vần, theo thứ tự học chữ thông thường. Mỗi cửa có phần nghe chữ mới trước khi vào trận.</p></div>
+      <div class="card"><div class="em">🔢</div><h3>Phiêu lưu Toán</h3><p>26 cửa: đếm, so sánh, cộng trừ trong 10 và 20, số đến 100, hình phẳng, khối, xem giờ, thứ trong tuần. Đề ngẫu nhiên, câu sai được hỏi lại.</p></div>
+      <div class="card"><div class="em">🇬🇧</div><h3>Làm quen tiếng Anh</h3><p>16 bài chữ cái và từ đơn giản, giọng đọc tiếng Anh rõ ràng.</p></div>
+      <div class="card"><div class="em">🦸</div><h3>Siêu nhân và quái vật</h3><p>Thắng trùm cuối mỗi vùng để mở vùng đất mới, chiêu đánh mới và bạn đồng hành mới. Bé tự muốn học tiếp.</p></div>
+      <div class="card"><div class="em">🗣️</div><h3>Giọng miền Nam</h3><p>Toàn bộ lời đọc tiếng Việt bằng giọng miền Nam, chậm và rõ, bé tự chơi được khi chưa biết đọc.</p></div>
+      <div class="card"><div class="em">🗺️</div><h3>Lộ trình 33 chặng</h3><p>Gợi ý bé nên học gì tiếp theo, từ dễ tới khó, ba mẹ nhìn là biết con đang ở đâu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Hình trong app</h2>
+    <div class="gallery">
+      <img src="img/s1.jpg" alt="Màn hình chính" loading="lazy">
+      <img src="img/s2.jpg" alt="Bản đồ phiêu lưu chữ" loading="lazy">
+      <img src="img/s4.jpg" alt="Trận đánh quái học toán" loading="lazy">
+      <img src="img/s5.jpg" alt="Bản đồ phiêu lưu toán" loading="lazy">
+      <img src="img/s6.jpg" alt="Trận đánh quái nhận biết hình" loading="lazy">
+      <img src="img/s3.jpg" alt="Trận đánh quái học chữ" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="parents" id="ba-me">
+  <div class="wrap">
+    <h2>Ba mẹ yên tâm</h2>
+    <ul class="checks">
+      <li><b>Không quảng cáo.</b> Không có quảng cáo nào bật lên lúc bé đang chơi.</li>
+      <li><b>Không thu thập thông tin của bé.</b> Không cần tài khoản, không có công cụ theo dõi. Tiến độ chỉ lưu trên máy.</li>
+      <li><b>Chạy không cần mạng.</b> Mang đi xe, đi chơi vẫn học được.</li>
+      <li><b>Bé không tự mua được.</b> Nút mua nằm trong Góc ba mẹ, phải giải một phép nhân mới vào được.</li>
+      <li><b>Mua một lần, dùng mãi.</b> Không đăng ký hằng tháng, không tự gia hạn.</li>
+    </ul>
+    <p class="price" style="margin-top:22px">Vùng đầu tiên của mỗi phiêu lưu <b>miễn phí</b> để bé chơi thử. Thích thì ba mẹ mua một lần để mở tất cả các vùng.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>App hợp với bé mấy tuổi?</summary><p>Bé 4–7 tuổi: mẫu giáo lớn chuẩn bị vào lớp 1, hoặc bé lớp 1 muốn ôn chữ và toán.</p></details>
+    <details><summary>Có bản cho iPhone không?</summary><p>Hiện chỉ có trên điện thoại và máy tính bảng Android.</p></details>
+    <details><summary>Mua rồi đổi máy thì sao?</summary><p>Đăng nhập cùng tài khoản Google trên máy mới, vào Góc ba mẹ và bấm "Khôi phục" để mở khoá lại, không phải trả thêm.</p></details>
+    <details><summary>Bé có bị nghiện màn hình không?</summary><p>Mỗi cửa chỉ vài phút. Ba mẹ nên cho bé chơi 2–3 cửa mỗi ngày rồi hỏi lại bé chữ vừa học, như vậy hiệu quả hơn chơi liền một mạch.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Bé học chữ và số · <a href="privacy.html">Chính sách quyền riêng tư</a></p>
+    <p>Phông chữ Quicksand (SIL OFL 1.1). Giọng đọc tạo bằng VieNeu-TTS và Kokoro (Apache-2.0).</p>
+  </div>
+</footer>
+
+</body>
+</html>
