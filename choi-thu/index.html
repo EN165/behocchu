@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Chơi thử: Bé học chữ và số</title>
+<meta name="description" content="Chơi thử miễn phí trên trình duyệt: 11 cửa chữ cái và 7 cửa toán cho bé 5–7 tuổi, giọng đọc miền Nam, không quảng cáo.">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#8fd3ff;touch-action:manipulation}iframe{position:fixed;border:0;transform-origin:0 0}</style>
+</head>
+<body>
+<iframe id="k" src="choi.html" title="Trò chơi Bé học chữ và số" allow="autoplay"></iframe>
+<noscript>Trò chơi cần bật JavaScript.</noscript>
+<script>
+(function () {
+  var k = document.getElementById('k');
+  function xep() {
+    var w = window.innerWidth, h = window.innerHeight, s = k.style;
+    var cam = window.matchMedia && matchMedia('(pointer: coarse)').matches, doc = h > w && cam;
+    if (h > w && !cam) {   // máy tính, cửa sổ cao: không xoay, đặt khung ngang ở giữa
+      var ch = Math.round(w * 0.6); s.width = w + 'px'; s.height = ch + 'px'; s.left = '0px'; s.top = Math.round((h - ch) / 2) + 'px'; s.transform = 'none'; return;
+    }
+    s.width = (doc ? h : w) + 'px'; s.height = (doc ? w : h) + 'px';
+    s.left = (doc ? w : 0) + 'px'; s.top = '0px'; s.transform = doc ? 'rotate(90deg)' : 'none';
+  }
+  window.addEventListener('resize', xep); window.addEventListener('orientationchange', function () { setTimeout(xep, 200); });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  xep(); k.onload = function () { try { k.contentWindow.focus(); } catch (e) {} };
+})();
+</script>
+</body>
+</html>
